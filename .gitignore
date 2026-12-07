@@ -1,0 +1,27 @@
+# Каталог профиля Harness (локальное состояние, сессии, ключи)
+/profile/
+
+# Файлы окружения
+.env
+.env.*
+*.env
+
+# Логи
+*.log
+logs/
+
+# Зависимости Node
+node_modules/
+
+# Служебные файлы ОС
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes

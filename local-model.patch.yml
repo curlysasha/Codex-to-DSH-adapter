@@ -1,0 +1,28 @@
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: llamacpp-local
+    model: qwen4-35b-local
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      llamacpp-local:
+        displayName: 'Qwen4 35B (local llama.cpp)'
+        api: openai-completions
+        baseURL: http://127.0.0.1:8080/v1
+        apiKeyEnv: LLAMACPP_API_KEY
+        defaultInput: [ text, image ]
+        compat:
+          thinkingFormat: deepseek
+        models:
+          - id: qwen4-35b-local
+            name: Qwen4 35B A3B
+            contextWindow: 196608
+            maxTokens: 32768
+            input: [ text, image ]
+            reasoningEfforts:
+              'off': 'off'
+              low: low
+              high: high
+              max: xhigh
