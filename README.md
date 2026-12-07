@@ -6,22 +6,18 @@
 
 - Windows и PowerShell.
 - Node.js 22 или новее (используются только встроенные модули Node; npm-зависимости не нужны).
-- Codex CLI с поддержкой MCP (`codex mcp add`).
+- Codex CLI с поддержкой MCP.
 - Установленное для текущего пользователя приложение DeepSeek Harness (Electron) по пути по умолчанию: `%USERPROFILE%\AppData\Local\Programs\DeepSeek Harness\DeepSeek Harness.exe`.
 - Локальный сервер llama.cpp с OpenAI-совместимым API на `http://127.0.0.1:8080/v1` и моделью `qwen4-35b-local` (Qwen4 35B A3B). Перед каждым запуском адаптер проверяет `/v1/models`.
 - Абсолютный путь к существующему рабочему каталогу (workspace) на этом ПК.
 
 ## Установка
 
-Зарегистрируйте сервер в Codex. Выполните эти команды из корня репозитория в PowerShell:
+Откройте эту папку как локальный чат Codex и вставьте готовый запрос:
 
-```powershell
-$node = (Get-Command node.exe).Source
-$adapter = (Resolve-Path -LiteralPath 'local-harness.mjs').Path
-codex mcp add deepseek-harness-local -- $node $adapter
-```
+> Зарегистрируй `local-harness.mjs` из этого репозитория глобально как `deepseek-harness-local`, проверь установленные Node.js и Electron-приложение DeepSeek Harness, убедись, что MCP-сервер зарегистрирован и loopback Web UI доступен без открытия браузера, и дай его кликабельный URL. Используй существующий локальный профиль Qwen; не запускай, не останавливай и не перенастраивай llama.cpp.
 
-После регистрации начните новую задачу в Codex.
+В новом локальном чате инструмент появится в списке MCP-серверов Codex под именем `deepseek-harness-local`.
 
 ## Локальная модель Qwen
 
